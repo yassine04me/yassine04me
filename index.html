@@ -1,1217 +1,2361 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yassine MENAD — Technicien Informatique & Étudiant BTS SIO SISR</title>
-  <meta name="description"
-    content="Portfolio de Yassine MENAD — Technicien Informatique passionné par l'infrastructure, en recherche d'alternance BTS SIO SISR à Metz." />
-  <meta name="keywords"
-    content="Yassine MENAD, portfolio, technicien informatique, BTS SIO, SISR, alternance, Metz, infrastructure, réseaux" />
-  <meta name="author" content="Yassine MENAD" />
+  <title>Yassine Menad — Technicien Informatique &amp; Étudiant BTS SIO SISR</title>
+  <meta name="description" content="Portfolio de Yassine Menad — Technicien Informatique & Étudiant BTS SIO SISR à Metz, disponible immédiatement en alternance (4 jours/semaine)." />
+  <meta name="author" content="Yassine Menad" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      document.documentElement.setAttribute('data-theme', saved || 'light');
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --bg-alt: #efefe9;
+      --surface: #ffffff;
+      --ink: #111111;
+      --ink-2: #2b2b29;
+      --muted: #63635e;
+      --rule: #d8d8d2;
+      --rule-strong: #111111;
+      --pill-bg: #eaeae4;
+      --status-dot: #15803d;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+      --container: 1320px;
+      --gutter: 40px;
+      --nav-h: 56px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0c0c;
+      --bg-alt: #121212;
+      --surface: #161616;
+      --ink: #f4f4f1;
+      --ink-2: #d4d4cf;
+      --muted: #8e8e88;
+      --rule: #262624;
+      --rule-strong: #f4f4f1;
+      --pill-bg: #1f1f1d;
+      --status-dot: #22c55e;
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --gutter: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    svg {
+      display: block;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    button:disabled,
+    a[aria-disabled="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* === NAVIGATION === */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-brand-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 2px 6px;
+      border: 1px solid var(--rule);
+    }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 6px 8px;
+      transition: color 0.15s var(--ease);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-links a.active {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--rule-strong);
+    }
+
+    .nav-btn--solid {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    .nav-btn--solid:hover {
+      opacity: 0.88;
+    }
+
+    .nav-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    [data-theme="dark"] .label-dark { display: none; }
+    [data-theme="light"] .label-light { display: none; }
+
+    .nav-toggle {
+      display: none;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background-color: var(--bg);
+        border-bottom: 1px solid var(--rule-strong);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px var(--gutter) 18px;
+        display: none;
+        gap: 2px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 4px;
+        font-size: 0.8rem;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    /* === HERO === */
+    .hero {
+      padding: 112px 0 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--status-dot);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 5.1rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.03;
+      max-width: 1060px;
+      margin-bottom: 28px;
+    }
+
+    .hero-title span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .hero-bottom {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: end;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+
+    @media (max-width: 860px) {
+      .hero-bottom {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--ink-2);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 860px) {
+      .hero-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border: 1px solid var(--rule);
+      background-color: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+
+    .btn:hover {
+      border-color: var(--rule-strong);
+      background-color: var(--bg-alt);
+    }
+
+    .btn--primary {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--ink-2);
+      border-color: var(--ink-2);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* === GRILLE SUISSE ASYMÉTRIQUE === */
+    .section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .swiss-layout {
+      display: grid;
+      gap: 48px;
+      grid-template-columns: 272px minmax(0, 1fr);
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .section {
+        padding: 56px 0;
+      }
+
+      .swiss-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+    }
+
+    .swiss-index {
+      position: sticky;
+      top: 80px;
+    }
+
+    @media (max-width: 960px) {
+      .swiss-index {
+        position: static;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+
+    .index-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .index-title {
+      font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .index-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .index-desc strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .swiss-body {
+      min-width: 0;
+    }
+
+    .pill,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      background-color: var(--pill-bg);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-2);
+    }
+
+    /* === 01. À PROPOS === */
+    .about-statement {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .about-text {
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.68;
+      margin-bottom: 28px;
+    }
+
+    .about-specs {
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 640px) {
+      .about-specs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .spec-box {
+      padding: 20px 20px 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .spec-box:nth-child(even) {
+      padding-left: 20px;
+      padding-right: 0;
+      border-left: 1px solid var(--rule);
+    }
+
+    @media (max-width: 640px) {
+      .spec-box:nth-child(even) {
+        padding-left: 0;
+        border-left: none;
+      }
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .spec-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lang-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+    }
+
+    .lang-row span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* === 02. COMPÉTENCES === */
+    .domains-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .domain-row {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 200px minmax(0, 1fr);
+      align-items: start;
+    }
+
+    @media (max-width: 680px) {
+      .domain-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+    }
+
+    .domain-head h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .domain-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .domain-body p {
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+    }
+
+    /* === 03. TECHNOLOGIES === */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .tech-filter-btn,
+    .filter-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      cursor: pointer;
+    }
+
+    .tech-filter-btn:hover,
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .tech-filter-btn.active,
+    .filter-btn.active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+    }
+
+    @media (max-width: 720px) {
+      .tech-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tech-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .tech-cell {
+      padding: 16px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bg);
+      transition: background-color 0.15s var(--ease);
+    }
+
+    .tech-cell:hover {
+      background-color: var(--surface);
+    }
+
+    .tech-cell-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .tech-logo {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tech-logo svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .tech-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .tech-cat {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* === 04. PROJETS E5 & TABLEAU DE SYNTHÈSE OFFICIEL === */
+    .projects-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .project-row {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 152px minmax(0, 1fr);
+      align-items: start;
+    }
+
+    @media (max-width: 680px) {
+      .project-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .project-cat-badge {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .project-content h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .project-psr {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      margin-bottom: 14px;
+    }
+
+    .project-psr strong {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .project-result-line {
+      padding: 8px 12px;
+      background-color: var(--bg-alt);
+      border-left: 2px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    .project-link:hover {
+      opacity: 0.7;
+    }
+
+    /* Tableau officiel E5 (BTS SERVICES INFORMATIQUES AUX ORGANISATIONS - SESSION 2027) */
+    .e5-matrix-block {
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .e5-matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .e5-official-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .e5-matrix-header h3 {
+      font-size: 1.25rem;
+    }
+
+    .e5-candidate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-left: 1px solid var(--rule-strong);
+      background-color: var(--surface);
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 680px) {
+      .e5-candidate-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .e5-candidate-cell {
+      padding: 10px 14px;
+      border-right: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .e5-candidate-cell strong {
+      font-weight: 600;
+    }
+
+    .e5-option-boxes {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-left: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .e5-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-left: 1px solid var(--rule-strong);
+      border-right: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      background-color: var(--surface);
+    }
+
+    .e5-table {
+      width: 100%;
+      min-width: 1040px;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+
+    .e5-table th,
+    .e5-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .e5-table th:last-child,
+    .e5-table td:last-child {
+      border-right: none;
+    }
+
+    .e5-table thead th {
+      background-color: var(--bg-alt);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .e5-th-banner {
+      text-align: center !important;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .e5-th-realisation {
+      width: 240px;
+      vertical-align: middle !important;
+      text-align: center !important;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .e5-th-realisation small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .e5-th-period {
+      width: 112px;
+      vertical-align: middle !important;
+      text-align: center !important;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .e5-th-period small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .e5-th-comp {
+      width: 114px;
+      text-align: center !important;
+      font-weight: 600;
+      font-size: 0.73rem;
+      line-height: 1.3;
+    }
+
+    .e5-subcomp-cell {
+      background-color: var(--bg);
+      font-size: 0.67rem;
+      line-height: 1.38;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--rule-strong) !important;
+    }
+
+    .e5-subcomp-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .e5-subcomp-list li {
+      padding-left: 10px;
+      position: relative;
+    }
+
+    .e5-subcomp-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+
+    .e5-group-row td {
+      background-color: var(--pill-bg);
+      font-weight: 600;
+      font-size: 0.77rem;
+      color: var(--ink);
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 8px 12px;
+    }
+
+    .e5-blank-row td {
+      height: 28px;
+      background-color: var(--surface);
+    }
+
+    .e5-blank-row:hover td {
+      background-color: var(--bg);
+    }
+
+    /* === 05. PARCOURS === */
+    .timeline-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .timeline-row {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 184px minmax(0, 1fr);
+      align-items: baseline;
+    }
+
+    @media (max-width: 680px) {
+      .timeline-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .timeline-row h3 {
+      font-size: 1.06rem;
+      margin-bottom: 4px;
+    }
+
+    .timeline-row p {
+      font-size: 0.91rem;
+      color: var(--ink-2);
+    }
+
+    .timeline-tasks {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-tasks li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.87rem;
+      color: var(--ink-2);
+    }
+
+    .timeline-tasks li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+
+    /* === 06. ASSOCIATION === */
+    .assoc-block {
+      border-top: 1px solid var(--rule);
+      padding-top: 24px;
+    }
+
+    .assoc-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .assoc-header h3 {
+      font-size: 1.15rem;
+    }
+
+    .assoc-period {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .assoc-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .assoc-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.91rem;
+      color: var(--ink-2);
+    }
+
+    .assoc-list li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+
+    .assoc-quote {
+      padding: 16px 20px;
+      background-color: var(--bg-alt);
+      border-left: 2px solid var(--ink);
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+    }
+
+    .assoc-extras {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (max-width: 640px) {
+      .assoc-extras {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .assoc-extra-cell {
+      padding: 12px 16px 12px 0;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    .assoc-extra-cell + .assoc-extra-cell {
+      padding-left: 16px;
+      border-left: 1px solid var(--rule);
+    }
+
+    @media (max-width: 640px) {
+      .assoc-extra-cell + .assoc-extra-cell {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--rule);
+      }
+    }
+
+    /* === 07. CERTIFICATIONS & ATOUTS === */
+    .certs-list {
+      border-top: 1px solid var(--rule);
+      margin-bottom: 44px;
+    }
+
+    .cert-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 140px minmax(0, 1fr) auto;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .cert-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+    }
+
+    .cert-issuer {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .cert-main h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .cert-main p {
+      font-size: 0.87rem;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+
+    .cert-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border: 1px solid var(--rule);
+      white-space: nowrap;
+      justify-self: start;
+    }
+
+    .cert-badge--obtained {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .sub-heading {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+    }
+
+    @media (max-width: 680px) {
+      .strengths-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .strength-cell {
+      padding: 20px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .strength-kpi {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .strength-cell h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .strength-cell p {
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+
+    /* === 08. VEILLE RSS === */
+    .rss-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .rss-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .rss-box {
+      padding: 20px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--bg);
+    }
+
+    .rss-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .rss-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .rss-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .rss-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 244px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .rss-item {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .rss-item:last-child {
+      border-bottom: none;
+    }
+
+    .rss-item:hover .rss-item-title {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .rss-item-title {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .rss-item-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .rss-loading,
+    .rss-error {
+      padding: 16px 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .rss-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rss-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      cursor: pointer;
+    }
+
+    .rss-refresh:hover {
+      border-color: var(--rule-strong);
+    }
+
+    .rss-sources {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+
+    .rss-sources a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* === 09. CONTACT & FOOTER === */
+    .contact-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .contact-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contact-key {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .contact-val {
+      font-size: 1.02rem;
+      font-weight: 500;
+    }
+
+    .contact-val a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    footer {
+      padding: 28px 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
-
 <body>
-  <!-- ══════════ PARTICLE CANVAS ══════════ -->
-  <canvas id="particle-canvas"></canvas>
 
-  <!-- ══════════ NAVBAR ══════════ -->
-  <nav id="navbar" class="navbar">
-    <div class="nav-logo">
-      <span class="logo-bracket">&lt;</span><span class="logo-name">YM</span><span class="logo-bracket"> /&gt;</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#about" class="nav-link" data-section="about"><span class="nav-num">01.</span> À PROPOS</a></li>
-      <li><a href="#skills" class="nav-link" data-section="skills"><span class="nav-num">02.</span> COMPÉTENCES</a></li>
-      <li><a href="#technologies" class="nav-link" data-section="technologies"><span class="nav-num">03.</span>
-          TECHNOLOGIES</a></li>
-      <li><a href="#projects" class="nav-link" data-section="projects"><span class="nav-num">04.</span> PROJETS</a></li>
-      <li><a href="#experience" class="nav-link" data-section="experience"><span class="nav-num">05.</span> PARCOURS</a>
-      </li>
-      <li><a href="#association" class="nav-link" data-section="association"><span class="nav-num">06.</span>
-          ASSOCIATION</a></li>
-      <li><a href="#certifications" class="nav-link" data-section="certifications"><span class="nav-num">07.</span>
-          CERTIFICATIONS</a></li>
-      <li><a href="#veille" class="nav-link" data-section="veille"><span class="nav-num">08.</span> VEILLE</a></li>
-      <li><a href="#contact" class="nav-link" data-section="contact"><span class="nav-num">09.</span> CONTACT</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a href="#" class="btn-e5">🎓 Épreuve E5 BTS</a>
-      <button id="nav-toggle" class="nav-toggle" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+  <!-- NAVIGATION -->
+  <nav class="nav" role="navigation" aria-label="Navigation principale">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        YASSINE MENAD
+        <span class="nav-brand-code">SISR // METZ</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#apropos" class="nav-link" data-section="apropos">01. Profil</a></li>
+        <li><a href="#competences" class="nav-link" data-section="competences">02. Compétences</a></li>
+        <li><a href="#technologies" class="nav-link" data-section="technologies">03. Stack</a></li>
+        <li><a href="#projets" class="nav-link" data-section="projets">04. Projets E5</a></li>
+        <li><a href="#parcours" class="nav-link" data-section="parcours">05. Parcours</a></li>
+        <li><a href="#association" class="nav-link" data-section="association">06. WYP</a></li>
+        <li><a href="#certifications" class="nav-link" data-section="certifications">07. Certifs</a></li>
+        <li><a href="#veille" class="nav-link" data-section="veille">08. Veille</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">09. Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="CV_YASSINE_MENAD.pdf" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn--solid" aria-label="Ouvrir mon CV PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          CV.pdf
+        </a>
+        <button class="nav-btn" id="themeToggle" type="button" aria-label="Basculer entre fond clair et fond noir">
+          <span class="label-light">Clair</span>
+          <span class="label-dark">Noir</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">Index</button>
+      </div>
     </div>
   </nav>
 
-  <!-- ══════════ HERO / TERMINAL ══════════ -->
-  <section id="hero" class="hero-section">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-        </div>
-        <span class="terminal-title">yassine@portfolio:~</span>
-      </div>
-      <div class="terminal-body" id="terminal-body">
-        <div class="terminal-line">
-          <span class="prompt">yassine@portfolio:~$</span>
-          <span class="command" id="cmd-whoami"></span><span class="cursor" id="cursor-1">█</span>
-        </div>
-        <div class="terminal-output" id="output-area"></div>
-      </div>
-    </div>
-    <a id="btn-download-cv" href="CV_Yassine_Menad.pdf" download class="btn-cv-download">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
-      </svg>
-      <span>Télécharger mon CV</span>
-    </a>
-    <div class="hero-scroll-indicator">
-      <span>Scroll</span>
-      <div class="scroll-arrow"></div>
-    </div>
-  </section>
-
-  <!-- ══════════ ABOUT ══════════ -->
-  <section id="about" class="section about-section">
+  <!-- HERO -->
+  <header id="top" class="hero">
     <div class="container">
-      <h2 class="section-title"><span class="title-accent">//</span> Profil</h2>
-      <div class="about-grid">
-        <div class="about-card glass-card fade-in">
-          <div class="about-avatar">
-            <div class="avatar-ring"></div>
-            <div class="avatar-initials">YM</div>
-          </div>
-          <h3>Yassine MENAD</h3>
-          <p class="about-role">Technicien Informatique<br />&amp; Étudiant en BTS SIO option SISR</p>
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            Recherche active d'alternance
-          </div>
-          <div class="otw-badge" aria-label="Disponible immédiatement">
-            <span class="otw-dot"></span>
-            <span>Open to Work</span>
-          </div>
-          <p class="about-availability">Disponible immédiatement — rythme très avantageux de <strong>4 jours/semaine en
-              entreprise</strong>.</p>
-        </div>
-        <div class="about-card glass-card about-description fade-in">
+      <div class="hero-meta">
+        <span class="hero-status"><span class="status-dot" aria-hidden="true"></span>DISPONIBLE IMMÉDIATEMENT · ALTERNANCE 4 JOURS / SEMAINE</span>
+        <span>METZ, FRANCE · BTS SIO OPTION SISR (2025–2027)</span>
+      </div>
 
-          <!-- Paragraphes biographiques -->
-          <div class="about-bio">
-            <p>Passionné par l'infrastructure informatique, je suis actuellement en <strong>BTS SIO option
-                SISR</strong>. Curieux et motivé, je possède de solides bases en systèmes et réseaux que j'ai hâte de
-              mettre en pratique dans un environnement professionnel exigeant.</p>
-            <p>Au-delà de la technique, je suis profondément engagé dans le milieu associatif. En tant que
-              <strong>Référent Humanitaire</strong> et <strong>Membre du Conseil d'Administration (CA)</strong> de
-              l'association WYP, je coordonne des équipes, gère des projets d'envergure et participe aux décisions
-              stratégiques. Cette double casquette me permet d'allier rigueur technique et fortes compétences humaines.
-            </p>
-          </div>
+      <h1 class="hero-title">
+        Yassine Menad <span>/ Technicien Informatique, systèmes &amp; infrastructures réseau.</span>
+      </h1>
 
-          <!-- Soft Skills -->
-          <div class="about-soft-skills">
-            <p class="soft-skills-label"><span class="soft-label-prompt">&gt;_</span> Soft_Skills</p>
-            <div class="soft-tags">
-              <span class="soft-tag">Gestion de projet</span>
-              <span class="soft-tag">Leadership</span>
-              <span class="soft-tag">Esprit d'équipe</span>
-              <span class="soft-tag">Prise d'initiative</span>
-              <span class="soft-tag">Adaptabilité</span>
-            </div>
-          </div>
-
-          <!-- Infos de contact rapides -->
-          <div class="about-details">
-            <div class="detail-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>Metz, France</span>
-            </div>
-            <div class="detail-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-              </svg>
-              <span>BTS SIO — SISR</span>
-            </div>
-            <div class="detail-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              <span>06 56 86 53 45</span>
-            </div>
-          </div>
-
-          <!-- Langues -->
-          <div class="about-languages">
-            <p class="soft-skills-label"><span class="soft-label-prompt">&gt;_</span> Langues</p>
-            <div class="lang-list">
-              <div class="lang-item">
-                <span class="lang-flag">🇫🇷</span>
-                <span class="lang-name">Français</span>
-                <span class="lang-bar-wrap"><span class="lang-bar" style="width:100%"></span></span>
-                <span class="lang-level">Langue maternelle</span>
-              </div>
-              <div class="lang-item">
-                <span class="lang-flag">🇬🇧</span>
-                <span class="lang-name">Anglais</span>
-                <span class="lang-bar-wrap"><span class="lang-bar" style="width:72%"></span></span>
-                <span class="lang-level">B1/B2</span>
-              </div>
-              <div class="lang-item">
-                <span class="lang-flag">🇩🇪</span>
-                <span class="lang-name">Allemand</span>
-                <span class="lang-bar-wrap"><span class="lang-bar lang-bar--blue" style="width:55%"></span></span>
-                <span class="lang-level">B1</span>
-              </div>
-            </div>
-          </div>
-
+      <div class="hero-bottom">
+        <p class="hero-lead">
+          Étudiant en BTS SIO option SISR à Mewo (Metz). Administration d'environnements Windows Server et Linux, segmentation réseau VLAN, sauvegarde/PRA et support utilisateurs N1/N2.
+        </p>
+        <div class="hero-actions">
+          <a href="CV_YASSINE_MENAD.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger mon CV
+          </a>
+          <a href="#projets" class="btn">Projets E5</a>
+          <a href="#tableau-e5" class="btn">Tableau E5</a>
+          <a href="#contact" class="btn">Contact</a>
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ══════════ SKILLS ══════════ -->
-  <section id="skills" class="section skills-section">
-    <div class="container">
-      <h2 class="section-title"><span class="title-accent">//</span> Compétences</h2>
-      <div class="skills-grid">
-
-        <!-- Systèmes -->
-        <div class="skill-card glass-card fade-in" id="skill-systems">
-          <div class="skill-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21h8M12 17v4" />
-            </svg>
-          </div>
-          <h3>Systèmes</h3>
-          <p class="skill-desc">Déploiement, configuration et maintenance d’environnements physiques et virtuels.
-            Administration Active Directory.</p>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-linux-plain"></i>Linux</span>
-            <span class="tag"><i class="devicon-windows8-original"></i>Windows</span>
-          </div>
+  <main>
+    <!-- 01. À PROPOS -->
+    <section id="apropos" class="section" aria-labelledby="apropos-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">01 / PROFIL</span>
+          <h2 id="apropos-title" class="index-title">À propos</h2>
+          <p class="index-desc">Positionnement technique, disponibilité alternance et engagement associatif.</p>
         </div>
-
-        <!-- Réseaux -->
-        <div class="skill-card glass-card fade-in" id="skill-networks">
-          <div class="skill-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="12" cy="12" r="10" />
-              <path
-                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-          </div>
-          <h3>Réseaux</h3>
-          <p class="skill-desc">Conception d’architectures LAN/VLAN et configuration d’équipements de routage et de
-            sécurité.</p>
-          <div class="skill-tags">
-            <span class="tag">Switch</span>
-            <span class="tag">Routeur</span>
-            <span class="tag">Firewall</span>
-            <span class="tag">LAN</span>
-            <span class="tag">VLAN</span>
-          </div>
-        </div>
-
-        <!-- Développement -->
-        <div class="skill-card glass-card fade-in" id="skill-dev">
-          <div class="skill-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <polyline points="16 18 22 12 16 6" />
-              <polyline points="8 6 2 12 8 18" />
-              <line x1="14" y1="4" x2="10" y2="20" />
-            </svg>
-          </div>
-          <h3>Développement</h3>
-          <p class="skill-desc">Création d’applications, requêtage de bases de données et conception d’interfaces web.
+        <div class="swiss-body">
+          <p class="about-statement">
+            Passionné par l'infrastructure informatique, je prépare un <strong>BTS SIO option SISR</strong> à Mewo (Metz) avec une disponibilité immédiate au rythme de <strong>4 jours par semaine en entreprise</strong>.
           </p>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-c-plain"></i>C</span>
-            <span class="tag"><i class="devicon-cplusplus-plain"></i>C++</span>
-            <span class="tag"><i class="devicon-html5-plain"></i>HTML</span>
-            <span class="tag"><i class="devicon-css3-plain"></i>CSS</span>
-            <span class="tag"><i class="devicon-mysql-plain"></i>SQL</span>
+          <p class="about-text">
+            Curieux et rigoureux, je possède de solides bases en administration systèmes, réseaux et virtualisation que je mets en pratique en laboratoire et en environnement associatif. En tant que <strong>Référent Humanitaire</strong> et <strong>Membre du Conseil d'administration</strong> de l'association WYP, je coordonne des équipes terrain, pilote des projets logistiques d'envergure et participe aux décisions stratégiques.
+          </p>
+
+          <div class="about-specs">
+            <div class="spec-box">
+              <div class="spec-label">Localisation &amp; Mobilité</div>
+              <div class="spec-value">Metz (57), France · Permis B &amp; A2</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Formation actuelle</div>
+              <div class="spec-value">BTS SIO · Option SISR (2025 – 2027)</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Soft Skills</div>
+              <div class="tags-wrap">
+                <span class="pill">Gestion de projet</span>
+                <span class="pill">Leadership</span>
+                <span class="pill">Esprit d'équipe</span>
+                <span class="pill">Prise d'initiative</span>
+                <span class="pill">Adaptabilité</span>
+              </div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Langues</div>
+              <div class="lang-rows">
+                <div class="lang-row"><span>Français</span><span>Langue maternelle</span></div>
+                <div class="lang-row"><span>Anglais</span><span>Niveau scolaire</span></div>
+                <div class="lang-row"><span>Allemand</span><span>Niveau B1</span></div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Outils -->
-        <div class="skill-card glass-card fade-in" id="skill-tools">
-          <div class="skill-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="12" cy="12" r="3" />
-              <path
-                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-          </div>
-          <h3>Outils</h3>
-          <p class="skill-desc">Maîtrise des outils de versioning, de collaboration et de déploiement continu.</p>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-git-plain"></i>Git</span>
-            <span class="tag"><i class="devicon-gitlab-plain"></i>GitLab</span>
-            <span class="tag"><i class="devicon-github-original"></i>GitHub</span>
+    <!-- 02. COMPÉTENCES -->
+    <section id="competences" class="section" aria-labelledby="competences-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">02 / DOMAINES</span>
+          <h2 id="competences-title" class="index-title">Compétences</h2>
+          <p class="index-desc">Architecture systèmes, sécurité réseau, développement et versioning.</p>
+        </div>
+        <div class="swiss-body">
+          <div class="domains-list">
+            <article class="domain-row">
+              <div class="domain-head">
+                <h3>Systèmes</h3>
+                <span class="domain-code">AD · DNS · DHCP</span>
+              </div>
+              <div class="domain-body">
+                <p>Déploiement, configuration et maintenance d'environnements physiques et virtuels. Administration Active Directory.</p>
+                <div class="tags-wrap"><span class="tag">Linux</span><span class="tag">Windows</span></div>
+              </div>
+            </article>
+            <article class="domain-row">
+              <div class="domain-head">
+                <h3>Réseaux</h3>
+                <span class="domain-code">802.1Q · ACL · NAT</span>
+              </div>
+              <div class="domain-body">
+                <p>Conception d'architectures LAN/VLAN et configuration d'équipements de routage et de sécurité.</p>
+                <div class="tags-wrap"><span class="tag">Switch</span><span class="tag">Routeur</span><span class="tag">Firewall</span><span class="tag">LAN</span><span class="tag">VLAN</span></div>
+              </div>
+            </article>
+            <article class="domain-row">
+              <div class="domain-head">
+                <h3>Développement</h3>
+                <span class="domain-code">ALGO · WEB · BDD</span>
+              </div>
+              <div class="domain-body">
+                <p>Création d'applications, requêtage de bases de données et conception d'interfaces web.</p>
+                <div class="tags-wrap"><span class="tag">C</span><span class="tag">C++</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQL</span></div>
+              </div>
+            </article>
+            <article class="domain-row">
+              <div class="domain-head">
+                <h3>Outils</h3>
+                <span class="domain-code">CI/CD · VERSIONING</span>
+              </div>
+              <div class="domain-body">
+                <p>Maîtrise des outils de versioning, de collaboration et de déploiement continu.</p>
+                <div class="tags-wrap"><span class="tag">Git</span><span class="tag">GitLab</span><span class="tag">GitHub</span></div>
+              </div>
+            </article>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- 03. TECHNOLOGIES -->
+    <section id="technologies" class="section" aria-labelledby="technologies-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">03 / STACK</span>
+          <h2 id="technologies-title" class="index-title">Technologies &amp; Outils</h2>
+          <p class="index-desc">Environnements manipulés en laboratoire et en entreprise.</p>
+        </div>
+        <div class="swiss-body">
+          <div class="filter-bar" role="tablist" aria-label="Filtrer par catégorie">
+            <button class="tech-filter-btn active" data-filter="all" role="tab" aria-selected="true">Tous (11)</button>
+            <button class="tech-filter-btn" data-filter="sys" role="tab" aria-selected="false">Systèmes</button>
+            <button class="tech-filter-btn" data-filter="net" role="tab" aria-selected="false">Réseaux</button>
+            <button class="tech-filter-btn" data-filter="tools" role="tab" aria-selected="false">Outils &amp; Sécurité</button>
+          </div>
+          <div class="tech-grid" id="techGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. PROJETS E5 -->
+    <section id="projets" class="section" aria-labelledby="projets-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">04 / ÉPREUVE E5</span>
+          <h2 id="projets-title" class="index-title">Projets</h2>
+          <p class="index-desc">Structuration <strong>Problème / Solution / Résultat</strong> avec comptes-rendus complets hébergés sur GitHub et <strong>tableau de synthèse officiel E5</strong>.</p>
+        </div>
+        <div class="swiss-body">
+          <div class="filter-bar" role="tablist" aria-label="Filtrer les projets par catégorie">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tous (9)</button>
+            <button class="filter-btn" data-filter="securite" role="tab" aria-selected="false">Sécurité</button>
+            <button class="filter-btn" data-filter="reseau" role="tab" aria-selected="false">Réseau</button>
+            <button class="filter-btn" data-filter="systemes" role="tab" aria-selected="false">Systèmes</button>
+            <button class="filter-btn" data-filter="dev" role="tab" aria-selected="false">Développement</button>
+          </div>
+          <div class="projects-list" id="projectsGrid"></div>
+
+          <!-- TABLEAU DE SYNTHÈSE OFFICIEL BTS SIO - SESSION 2027 -->
+          <div id="tableau-e5" class="e5-matrix-block">
+            <div class="e5-matrix-header">
+              <div>
+                <span class="e5-official-kicker">BTS SERVICES INFORMATIQUES AUX ORGANISATIONS · SESSION 2027</span>
+                <h3>Tableau de synthèse des réalisations professionnelles</h3>
+              </div>
+              <a href="Tableau_Synthese_BTS_SIO_2027.pdf" target="_blank" rel="noopener noreferrer" class="btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Tableau officiel (PDF)
+              </a>
+            </div>
+
+            <div class="e5-candidate-grid">
+              <div class="e5-candidate-cell"><strong>NOM et prénom :</strong> Menad Ahmed Yassine</div>
+              <div class="e5-candidate-cell"><strong>N° candidat :</strong> 02046788965</div>
+              <div class="e5-candidate-cell"><strong>Centre de formation :</strong> Campus MEWO</div>
+              <div class="e5-candidate-cell">
+                <strong>Option :</strong>
+                <span class="e5-option-boxes"><span>☑ SISR</span><span>☐ SLAM</span></span>
+              </div>
+            </div>
+
+            <div class="e5-table-wrap">
+              <table class="e5-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2" class="e5-th-realisation">
+                      Réalisations professionnelles
+                      <small>(intitulé et liste des documents et productions associés)</small>
+                    </th>
+                    <th rowspan="2" class="e5-th-period">
+                      Période
+                      <small>(sous la forme du 08/09/2025 au 21/05/2027)</small>
+                    </th>
+                    <th colspan="6" class="e5-th-banner">Compétences mises en œuvre</th>
+                  </tr>
+                  <tr>
+                    <th class="e5-th-comp">Gérer le patrimoine informatique</th>
+                    <th class="e5-th-comp">Répondre aux incidents et aux demandes d’assistance et d’évolution</th>
+                    <th class="e5-th-comp">Développer la présence en ligne de l’organisation</th>
+                    <th class="e5-th-comp">Travailler en mode projet</th>
+                    <th class="e5-th-comp">Mettre à disposition des utilisateurs un service informatique</th>
+                    <th class="e5-th-comp">Organiser son développement professionnel</th>
+                  </tr>
+                  <tr>
+                    <th colspan="2" class="e5-subcomp-cell" style="background: var(--bg-alt);"></th>
+                    <th class="e5-subcomp-cell">
+                      <ul class="e5-subcomp-list">
+                        <li>Recenser et identifier les ressources numériques</li>
+                        <li>Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</li>
+                        <li>Mettre en place et vérifier les niveaux d’habilitation associés à un service</li>
+                        <li>Vérifier les conditions de la continuité d’un service informatique</li>
+                        <li>Gérer des sauvegardes</li>
+                        <li>Vérifier le respect des règles d’utilisation des ressources numériques</li>
+                      </ul>
+                    </th>
+                    <th class="e5-subcomp-cell">
+                      <ul class="e5-subcomp-list">
+                        <li>Collecter, suivre et orienter des demandes</li>
+                        <li>Traiter des demandes concernant les services réseau et système, applicatifs</li>
+                        <li>Traiter des demandes concernant les applications</li>
+                      </ul>
+                    </th>
+                    <th class="e5-subcomp-cell">
+                      <ul class="e5-subcomp-list">
+                        <li>Participer à la valorisation de l’image de l’organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</li>
+                        <li>Référencer les services en ligne de l’organisation et mesurer leur visibilité.</li>
+                        <li>Participer à l’évolution d’un site Web exploitant les données de l’organisation.</li>
+                      </ul>
+                    </th>
+                    <th class="e5-subcomp-cell">
+                      <ul class="e5-subcomp-list">
+                        <li>Analyser les objectifs et les modalités d’organisation d’un projet</li>
+                        <li>Planifier les activités</li>
+                        <li>Évaluer les indicateurs de suivi d’un projet et analyser les écarts</li>
+                      </ul>
+                    </th>
+                    <th class="e5-subcomp-cell">
+                      <ul class="e5-subcomp-list">
+                        <li>Réaliser les tests d’intégration et d’acceptation d’un service</li>
+                        <li>Déployer un service</li>
+                        <li>Accompagner les utilisateurs dans la mise en place d’un service</li>
+                      </ul>
+                    </th>
+                    <th class="e5-subcomp-cell">
+                      <ul class="e5-subcomp-list">
+                        <li>Mettre en place son environnement d’apprentissage personnel</li>
+                        <li>Mettre en œuvre des outils et stratégies de veille informationnelle</li>
+                        <li>Gérer son identité professionnelle</li>
+                        <li>Développer son projet professionnel</li>
+                      </ul>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="e5OfficialBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. PARCOURS -->
+    <section id="parcours" class="section" aria-labelledby="parcours-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">05 / CHRONOLOGIE</span>
+          <h2 id="parcours-title" class="index-title">Parcours</h2>
+          <p class="index-desc">Formation académique et expériences de terrain.</p>
+        </div>
+        <div class="swiss-body">
+          <div class="timeline-list">
+            <article class="timeline-row">
+              <div class="timeline-date">Sept. 2025 – Juin 2027</div>
+              <div>
+                <h3>BTS SIO · Option SISR</h3>
+                <p>Mewo, Metz. Systèmes, réseaux, infrastructure, virtualisation, administration AD, sécurité réseau et assistance technique.</p>
+              </div>
+            </article>
+            <article class="timeline-row">
+              <div class="timeline-date">Sept. 2024 – Juil. 2025</div>
+              <div>
+                <h3>Licence Informatique</h3>
+                <p>UFR MIM, Metz. Algorithmique, bases de données, programmation, architecture matérielle et systèmes d'exploitation.</p>
+              </div>
+            </article>
+            <article class="timeline-row">
+              <div class="timeline-date">Janv. 2025 – Juin 2025</div>
+              <div>
+                <h3>Stage · Technicien Informatique</h3>
+                <p>WYP, Metz.</p>
+                <ul class="timeline-tasks">
+                  <li>Préparation et déploiement de 20 postes sous Windows 11 (imaging, configuration, intégration AD)</li>
+                  <li>Assistance utilisateurs niveau 1 et 2 (diagnostic, résolution, suivi via GLPI)</li>
+                  <li>Rédaction de procédures d'installation standardisées et documentation technique</li>
+                  <li>Participation à la gestion du parc informatique</li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline-row">
+              <div class="timeline-date">2023 – 2025</div>
+              <div>
+                <h3>Expériences complémentaires</h3>
+                <p>Mes expériences au FC Metz, Quick et Auchan m'ont permis de développer une grande polyvalence, un sens du service client et une capacité d'adaptation à des environnements variés et exigeants.</p>
+              </div>
+            </article>
+            <article class="timeline-row">
+              <div class="timeline-date">2019 – 2022</div>
+              <div>
+                <h3>Baccalauréat Général</h3>
+                <p>Lycée de la Communication, Metz.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. ASSOCIATION -->
+    <section id="association" class="section" aria-labelledby="association-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">06 / ENGAGEMENT</span>
+          <h2 id="association-title" class="index-title">Association WYP</h2>
+          <p class="index-desc">Coordination terrain, gouvernance et logistique solidaire à Metz.</p>
+        </div>
+        <div class="swiss-body">
+          <div class="assoc-block">
+            <div class="assoc-header">
+              <h3>Référent du Pôle Humanitaire &amp; Membre du Conseil d'Administration</h3>
+              <span class="assoc-period">2023 – Aujourd'hui · Metz</span>
+            </div>
+            <ul class="assoc-list">
+              <li>Coordination d'équipes terrain pour les distributions (repas, vêtements, sacs de couchage)</li>
+              <li>Logistique à grande échelle : +100 repas/semaine, gestion des stocks et des tournées</li>
+              <li>Gouvernance : participation aux décisions stratégiques en tant que Membre du CA</li>
+              <li>Gestion de projet de A à Z : conception, planification, exécution, bilan</li>
+            </ul>
+            <div class="assoc-quote">
+              L'association WYP m'a appris à manager sans autorité hiérarchique, à décider sous contrainte de temps et de ressources, et à rendre des comptes auprès d'une gouvernance collégiale. Ces compétences se transmettent directement à l'infrastructure IT : fiabilité, anticipation, documentation, sens du service.
+            </div>
+            <div class="assoc-extras">
+              <div class="assoc-extra-cell"><strong>Permis B &amp; A2</strong> · Mobilité totale</div>
+              <div class="assoc-extra-cell"><strong>PSC1</strong> · Gestion d'urgence</div>
+              <div class="assoc-extra-cell"><strong>Langues</strong> · FR, EN, DE (B1)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CERTIFICATIONS & ATOUTS -->
+    <section id="certifications" class="section" aria-labelledby="certifications-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">07 / QUALIFICATIONS</span>
+          <h2 id="certifications-title" class="index-title">Certifications</h2>
+          <p class="index-desc">Parcours sécurité Fortinet, fondamentaux Cisco et atouts clés pour l'alternance.</p>
+        </div>
+        <div class="swiss-body">
+          <div class="certs-list" id="certsGrid"></div>
+
+          <div class="sub-heading">Synthèse candidature · Pourquoi me choisir ?</div>
+          <div class="strengths-grid">
+            <article class="strength-cell">
+              <span class="strength-kpi">01 // 4 JOURS / SEMAINE</span>
+              <h3>Rythme Alternance Premium</h3>
+              <p>4 jours en entreprise dès le premier jour, un avantage opérationnel immédiat et rare en BTS SIO.</p>
+            </article>
+            <article class="strength-cell">
+              <span class="strength-kpi">02 // 20 POSTES DÉPLOYÉS</span>
+              <h3>Impact Prouvé en Stage</h3>
+              <p>Déploiement autonome de 20 postes Windows 11 chez WYP et support utilisateurs N1/N2 sans supervision.</p>
+            </article>
+            <article class="strength-cell">
+              <span class="strength-kpi">03 // RÉFÉRENT WYP</span>
+              <h3>Engagement &amp; Leadership</h3>
+              <p>Référent Humanitaire chez WYP : coordination d'équipe, gestion de projet et sens des responsabilités.</p>
+            </article>
+            <article class="strength-cell">
+              <span class="strength-kpi">04 // FC METZ · AUCHAN</span>
+              <h3>Polyvalence &amp; Pression</h3>
+              <p>Expériences au FC Metz et chez Auchan : travail sous haute pression, sens du service et adaptabilité prouvés.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. VEILLE TECHNOLOGIQUE -->
+    <section id="veille" class="section" aria-labelledby="veille-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">08 / FLUX RSS</span>
+          <h2 id="veille-title" class="index-title">Veille Technologique</h2>
+          <p class="index-desc">Suivi continu sur <strong>l'IA appliquée à la cybersécurité</strong> et la <strong>sécurité réseau / infrastructure</strong>.</p>
+        </div>
+        <div class="swiss-body">
+          <div class="rss-grid" id="rssFeeds"></div>
+          <div class="rss-footer-bar">
+            <button class="rss-refresh" id="rssRefresh" type="button" aria-label="Rafraîchir tous les flux">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Rafraîchir la veille
+            </button>
+            <div class="rss-sources">
+              Sources :
+              <a href="https://www.darkreading.com/rss.xml" target="_blank" rel="noopener noreferrer">Dark Reading</a> ·
+              <a href="https://www.bleepingcomputer.com/feed/" target="_blank" rel="noopener noreferrer">BleepingComputer</a> ·
+              <a href="https://www.securityweek.com/feed" target="_blank" rel="noopener noreferrer">SecurityWeek</a> ·
+              <a href="https://www.schneier.com/feed/atom/" target="_blank" rel="noopener noreferrer">Schneier on Security</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. CONTACT -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container swiss-layout">
+        <div class="swiss-index">
+          <span class="index-num">09 / COORDONNÉES</span>
+          <h2 id="contact-title" class="index-title">Contact</h2>
+          <p class="index-desc">Disponible immédiatement pour un entretien à Metz ou alentours.</p>
+        </div>
+        <div class="swiss-body">
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-key">EMAIL</span>
+              <span class="contact-val"><a href="mailto:yassinemenad04@gmail.com">yassinemenad04@gmail.com</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-key">TÉLÉPHONE</span>
+              <span class="contact-val"><a href="tel:+33656865345">06 56 86 53 45</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-key">LINKEDIN</span>
+              <span class="contact-val"><a href="https://www.linkedin.com/in/yassine-menad" target="_blank" rel="noopener noreferrer">linkedin.com/in/yassine-menad</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-key">GITHUB</span>
+              <span class="contact-val"><a href="https://github.com/yassine04me" target="_blank" rel="noopener noreferrer">github.com/yassine04me</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-key">LOCALISATION</span>
+              <span class="contact-val">Metz, France</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Yassine Menad · BTS SIO Option SISR · Metz</span>
+      <div class="footer-links">
+        <a href="https://github.com/yassine04me" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yassine-menad" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="CV_YASSINE_MENAD.pdf" target="_blank" rel="noopener noreferrer">CV.pdf</a>
       </div>
     </div>
-  </section>
-
-
-
-  <!-- ══════════ TECHNOLOGIES & OUTILS ══════════ -->
-  <section id="technologies" class="section technologies-section">
-    <div class="container">
-      <h2 class="section-title"><span class="title-accent">//</span> Technologies &amp; Outils</h2>
-
-      <!-- Filter bar -->
-      <div class="tech-filters" role="tablist" aria-label="Filtres par catégorie">
-        <button class="tech-filter-btn active" data-filter="all" role="tab" aria-selected="true">Tous</button>
-        <button class="tech-filter-btn" data-filter="sys" role="tab" aria-selected="false">Systèmes</button>
-        <button class="tech-filter-btn" data-filter="net" role="tab" aria-selected="false">Réseaux</button>
-        <button class="tech-filter-btn" data-filter="tools" role="tab" aria-selected="false">Outils &amp; Sécu</button>
-      </div>
-
-      <!-- Tech grid -->
-      <div class="tech-grid" id="tech-grid">
-
-        <!-- ── SYSTÈMES ── -->
-
-        <!-- Windows Server -->
-        <div class="tech-card glass-card fade-in" data-category="sys">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--green">
-            <i class="devicon-windows8-original"></i>
-          </div>
-          <p class="tech-name">Windows Server</p>
-          <span class="tech-cat-pill tech-pill--sys">Systèmes</span>
-        </div>
-
-        <!-- Linux -->
-        <div class="tech-card glass-card fade-in" data-category="sys">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--green">
-            <i class="devicon-linux-plain"></i>
-          </div>
-          <p class="tech-name">Linux</p>
-          <span class="tech-cat-pill tech-pill--sys">Systèmes</span>
-        </div>
-
-        <!-- VMware -->
-        <div class="tech-card glass-card fade-in" data-category="sys">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--green">
-            <!-- VMware SVG minimaliste -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="2" y="5" width="20" height="14" rx="2" />
-              <circle cx="8" cy="12" r="2" fill="currentColor" stroke="none" />
-              <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
-              <circle cx="16" cy="12" r="2" fill="currentColor" stroke="none" />
-            </svg>
-          </div>
-          <p class="tech-name">VMware</p>
-          <span class="tech-cat-pill tech-pill--sys">Systèmes</span>
-        </div>
-
-        <!-- Bash / PowerShell -->
-        <div class="tech-card glass-card fade-in" data-category="sys">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--green">
-            <i class="devicon-bash-plain"></i>
-          </div>
-          <p class="tech-name">Bash / PowerShell</p>
-          <span class="tech-cat-pill tech-pill--sys">Systèmes</span>
-        </div>
-
-        <!-- ── RÉSEAUX ── -->
-
-        <!-- Cisco -->
-        <div class="tech-card glass-card fade-in" data-category="net">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--blue">
-            <!-- Cisco: réseau/switch SVG -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="2" y="9" width="20" height="6" rx="1.5" />
-              <circle cx="6" cy="12" r="1" fill="currentColor" stroke="none" />
-              <circle cx="10" cy="12" r="1" fill="currentColor" stroke="none" />
-              <circle cx="14" cy="12" r="1" fill="currentColor" stroke="none" />
-              <circle cx="18" cy="12" r="1" fill="currentColor" stroke="none" />
-              <path d="M6 9V6M12 9V6M18 9V6M6 15v3M12 15v3M18 15v3" />
-            </svg>
-          </div>
-          <p class="tech-name">Cisco</p>
-          <span class="tech-cat-pill tech-pill--net">Réseaux</span>
-        </div>
-
-        <!-- Fortinet -->
-        <div class="tech-card glass-card fade-in" data-category="net">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--blue">
-            <!-- Fortinet: bouclier SVG -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6L12 2z" />
-              <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <p class="tech-name">Fortinet</p>
-          <span class="tech-cat-pill tech-pill--net">Réseaux</span>
-        </div>
-
-        <!-- Wireshark -->
-        <div class="tech-card glass-card fade-in" data-category="net">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--blue">
-            <!-- Wireshark: analyse réseau SVG -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <polyline points="2 12 5 7 8 14 11 9 14 15 17 6 20 12 22 12" />
-            </svg>
-          </div>
-          <p class="tech-name">Wireshark</p>
-          <span class="tech-cat-pill tech-pill--net">Réseaux</span>
-        </div>
-
-        <!-- pfSense -->
-        <div class="tech-card glass-card fade-in" data-category="net">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--blue">
-            <!-- pfSense: pare-feu/firewall SVG -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-              <line x1="2" y1="12" x2="22" y2="12" opacity="0.3" />
-            </svg>
-          </div>
-          <p class="tech-name">pfSense</p>
-          <span class="tech-cat-pill tech-pill--net">Réseaux</span>
-        </div>
-
-        <!-- ── OUTILS & SÉCURITÉ ── -->
-
-        <!-- GLPI -->
-        <div class="tech-card glass-card fade-in" data-category="tools">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--purple">
-            <!-- GLPI: helpdesk / ticket SVG -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <path d="M8 10h8M8 14h5" />
-              <circle cx="19" cy="5" r="3" fill="currentColor" stroke="none" class="tech-notif-dot" />
-            </svg>
-          </div>
-          <p class="tech-name">GLPI</p>
-          <span class="tech-cat-pill tech-pill--tools">Outils</span>
-        </div>
-
-        <!-- Git / GitHub -->
-        <div class="tech-card glass-card fade-in" data-category="tools">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--purple">
-            <i class="devicon-github-original"></i>
-          </div>
-          <p class="tech-name">Git / GitHub</p>
-          <span class="tech-cat-pill tech-pill--tools">Outils</span>
-        </div>
-
-        <!-- MySQL -->
-        <div class="tech-card glass-card fade-in" data-category="tools">
-          <div class="tech-card-glow"></div>
-          <div class="tech-logo tech-logo--purple">
-            <i class="devicon-mysql-plain"></i>
-          </div>
-          <p class="tech-name">MySQL</p>
-          <span class="tech-cat-pill tech-pill--tools">Outils</span>
-        </div>
-
-      </div><!-- /tech-grid -->
-    </div>
-  </section>
-
-  <!-- ══════════ PROJECTS ══════════ -->
-  <section id="projects" class="section projects-section">
-    <div class="container">
-      <h2 class="section-title"><span class="title-accent">//</span> Projets &amp; Réalisations</h2>
-
-      <!-- Barre de filtres -->
-      <div class="project-filter-bar fade-in">
-        <div class="project-filters">
-          <button class="proj-filter-btn active" data-filter="all">Tout</button>
-          <button class="proj-filter-btn" data-filter="systemes">Systèmes</button>
-          <button class="proj-filter-btn" data-filter="reseau">Réseau</button>
-          <button class="proj-filter-btn" data-filter="securite">Sécurité</button>
-          <button class="proj-filter-btn" data-filter="developpement">Développement</button>
-        </div>
-        <div class="project-count">[ <span id="proj-counter">9</span> projets affichés ]</div>
-      </div>
-
-      <!-- Grille des projets -->
-      <div class="port-grid" id="proj-grid">
-
-        <!-- Projet 1 — Audit sécurité physique -->
-        <div class="port-card fade-in" data-category="securite">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-secu">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6L12 2z"/>
-                <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span class="proj-neon-label">Windows</span>
-            </div>
-            <span class="port-badge port-badge--secu">Sécurité</span>
-          </div>
-          <div class="port-content">
-            <h3>Audit de sécurité physique</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Identifier les failles de sécurité physique et logique d'un poste Windows en entreprise.</p>
-              <p><strong>Solution :</strong> Réalisation d'un audit complet (accès, ports, services, comptes).</p>
-              <p><strong>Résultat :</strong> Rapport d'audit structuré avec recommandations de remédiation.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">Windows</span>
-              <span class="tag-mini">Sécurité</span>
-              <span class="tag-mini">Audit</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/Audit_de_securite_physique.pdf" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-        <!-- Projet 2 — Serveur DNS -->
-        <div class="port-card fade-in" data-category="reseau systemes">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-reseau">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-              <span class="proj-neon-label">DNS</span>
-            </div>
-            <span class="port-badge port-badge--reseau">Réseau</span>
-          </div>
-          <div class="port-content">
-            <h3>Serveur DNS Windows Server</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Mettre en place une résolution de noms interne pour un réseau d'entreprise.</p>
-              <p><strong>Solution :</strong> Installation et configuration d'un serveur DNS sous Windows Server avec zones de recherche directe et inverse.</p>
-              <p><strong>Résultat :</strong> Résolution de noms fonctionnelle et documentée.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">DNS</span>
-              <span class="tag-mini">Windows Server</span>
-              <span class="tag-mini">Réseau</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/TP_DNS_YASSINE.pdf" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-        <!-- Projet 3 — Veeam PRA -->
-        <div class="port-card fade-in" data-category="securite systemes">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-secu">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                <line x1="12" y1="22.08" x2="12" y2="12"/>
-              </svg>
-              <span class="proj-neon-label">Veeam</span>
-            </div>
-            <span class="port-badge port-badge--secu">Sécurité</span>
-          </div>
-          <div class="port-content">
-            <h3>Sauvegarde &amp; PRA (Veeam)</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Garantir la continuité d'activité en cas de panne ou sinistre.</p>
-              <p><strong>Solution :</strong> Mise en place d'un plan de reprise d'activité avec sauvegardes automatisées via Veeam Backup.</p>
-              <p><strong>Résultat :</strong> Procédure de PRA opérationnelle avec restauration testée.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">Veeam</span>
-              <span class="tag-mini">PRA</span>
-              <span class="tag-mini">Sauvegarde</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/veeam_yassine.pdf" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-        <!-- Projet 4 — TrueNAS -->
-        <div class="port-card fade-in" data-category="systemes">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-systeme">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <rect x="2" y="3" width="20" height="14" rx="2"/>
-                <path d="M8 21h8M12 17v4"/>
-                <path d="M7 8h.01M7 12h.01"/>
-                <rect x="10" y="7" width="7" height="6" rx="1"/>
-              </svg>
-              <span class="proj-neon-label">TrueNAS</span>
-            </div>
-            <span class="port-badge port-badge--systeme">Systèmes</span>
-          </div>
-          <div class="port-content">
-            <h3>Stockage NAS (TrueNAS)</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Centraliser et sécuriser le stockage de fichiers d'une structure.</p>
-              <p><strong>Solution :</strong> Déploiement d'un serveur NAS sous TrueNAS avec gestion des partages et des droits.</p>
-              <p><strong>Résultat :</strong> Solution de stockage centralisée, accessible et redondante.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">TrueNAS</span>
-              <span class="tag-mini">NAS</span>
-              <span class="tag-mini">Stockage</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/Menad_Yassine_truenas.pdf" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-        <!-- Projet 5 — Scripts Bash -->
-        <div class="port-card fade-in" data-category="systemes">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-systeme">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6"/>
-                <polyline points="8 6 2 12 8 18"/>
-                <line x1="14" y1="4" x2="10" y2="20"/>
-              </svg>
-              <span class="proj-neon-label">Bash</span>
-            </div>
-            <span class="port-badge port-badge--systeme">Systèmes</span>
-          </div>
-          <div class="port-content">
-            <h3>Boîte à outils Bash</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Automatiser des tâches d'administration système répétitives sous Linux.</p>
-              <p><strong>Solution :</strong> Développement d'un ensemble de scripts Bash (monitoring, gestion users, sauvegardes).</p>
-              <p><strong>Résultat :</strong> Gain de temps mesurable sur les tâches d'administration courantes.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">Bash</span>
-              <span class="tag-mini">Linux</span>
-              <span class="tag-mini">Automatisation</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/Compte_rendu_script.pdf" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-        <!-- Projet 6 — Maquette LAN/VLAN Cisco -->
-        <div class="port-card fade-in" data-category="reseau">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-reseau">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <rect x="2" y="9" width="20" height="6" rx="1.5"/>
-                <circle cx="6" cy="12" r="1" fill="currentColor" stroke="none"/>
-                <circle cx="10" cy="12" r="1" fill="currentColor" stroke="none"/>
-                <circle cx="14" cy="12" r="1" fill="currentColor" stroke="none"/>
-                <circle cx="18" cy="12" r="1" fill="currentColor" stroke="none"/>
-                <path d="M6 9V6M12 9V6M18 9V6M6 15v3M12 15v3M18 15v3"/>
-              </svg>
-              <span class="proj-neon-label">Cisco</span>
-            </div>
-            <span class="port-badge port-badge--reseau">Réseau</span>
-          </div>
-          <div class="port-content">
-            <h3>Maquette réseau LAN/VLAN (Cisco)</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Segmenter un réseau d'entreprise et sécuriser les flux entre services.</p>
-              <p><strong>Solution :</strong> Architecture avec VLANs, routage inter-VLAN et règles de filtrage firewall.</p>
-              <p><strong>Résultat :</strong> Infrastructure simulée opérationnelle sous Cisco Packet Tracer.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">VLAN</span>
-              <span class="tag-mini">Routage</span>
-              <span class="tag-mini">Cisco</span>
-              <span class="tag-mini">Sécurité</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/CISCO%20TEST.docx" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-        <!-- Projet 7 — Génération Saturne C++ -->
-        <div class="port-card fade-in" data-category="developpement">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-dev">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <circle cx="12" cy="12" r="5"/>
-                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-20 12 12)"/>
-              </svg>
-              <span class="proj-neon-label">C++</span>
-            </div>
-            <span class="port-badge port-badge--dev">Développement</span>
-          </div>
-          <div class="port-content">
-            <h3>Génération d'image de Saturne (C++)</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Comprendre la manipulation bas niveau de la mémoire image.</p>
-              <p><strong>Solution :</strong> Génération d'un bitmap pixel par pixel en RGBA avec rendu procédural.</p>
-              <p><strong>Résultat :</strong> Image réaliste de Saturne et ses anneaux générée sans bibliothèque graphique.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">C++</span>
-              <span class="tag-mini">Bitmap</span>
-              <span class="tag-mini">RGBA</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/saturne.cpp" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-        <!-- Projet 8 — Gestion de Graphes C -->
-        <div class="port-card fade-in" data-category="developpement">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-dev">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <circle cx="5" cy="12" r="2.5"/>
-                <circle cx="19" cy="5" r="2.5"/>
-                <circle cx="19" cy="19" r="2.5"/>
-                <line x1="7.5" y1="11" x2="16.5" y2="6.5"/>
-                <line x1="7.5" y1="13" x2="16.5" y2="17.5"/>
-                <line x1="19" y1="7.5" x2="19" y2="16.5"/>
-              </svg>
-              <span class="proj-neon-label">C</span>
-            </div>
-            <span class="port-badge port-badge--dev">Développement</span>
-          </div>
-          <div class="port-content">
-            <h3>Gestion de Graphes (C)</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Résoudre l'ordonnancement de tâches avec dépendances.</p>
-              <p><strong>Solution :</strong> Implémentation d'un tri topologique sur graphe orienté.</p>
-              <p><strong>Résultat :</strong> Programme fonctionnel gérant des cas complexes de dépendances.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">C</span>
-              <span class="tag-mini">Algorithmes</span>
-              <span class="tag-mini">Structures de données</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/graphe.c" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-        <!-- Projet 9 — Jeu du Yams C -->
-        <div class="port-card fade-in" data-category="developpement">
-          <div class="port-img-box">
-            <div class="port-placeholder proj-bg-dev">
-              <svg class="proj-neon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3"/>
-                <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/>
-                <circle cx="16" cy="8" r="1.5" fill="currentColor" stroke="none"/>
-                <circle cx="8" cy="16" r="1.5" fill="currentColor" stroke="none"/>
-                <circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none"/>
-                <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
-              </svg>
-              <span class="proj-neon-label">C</span>
-            </div>
-            <span class="port-badge port-badge--dev">Développement</span>
-          </div>
-          <div class="port-content">
-            <h3>Jeu du Yams (C)</h3>
-            <div class="port-struct">
-              <p><strong>Problème :</strong> Développer une logique de jeu complète en console.</p>
-              <p><strong>Solution :</strong> Gestion des lancers, combinaisons et score dans une architecture modulaire.</p>
-              <p><strong>Résultat :</strong> Jeu jouable et extensible avec gestion des cas limites.</p>
-            </div>
-            <div class="project-tags mt-auto">
-              <span class="tag-mini">C</span>
-              <span class="tag-mini">Logique</span>
-              <span class="tag-mini">Console</span>
-            </div>
-            <a href="https://github.com/yassine04me/documents-it/blob/main/yams.c" target="_blank" rel="noopener noreferrer" class="proj-btn-voir">Voir le projet →</a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="port-footer fade-in">
-        <a href="https://github.com/yassine04me" target="_blank" rel="noopener noreferrer" class="port-all-link">Voir
-          tous mes projets sur GitHub →</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ══════════ EXPERIENCE ══════════ -->
-  <section id="experience" class="section experience-section">
-    <div class="container">
-      <h2 class="section-title"><span class="title-accent">//</span> Parcours</h2>
-      <div class="timeline">
-
-        <!-- Formation -->
-        <div class="timeline-item glass-card fade-in" id="edu-bts">
-          <div class="timeline-dot timeline-dot--blue"></div>
-          <div class="timeline-date">2024 — 2026</div>
-          <div class="timeline-badge">Formation</div>
-          <h3>BTS SIO — option SISR</h3>
-          <p class="timeline-sub">Mewo, Metz</p>
-          <p>Formation aux systèmes, réseaux et infrastructure. Virtualisation, administration Active Directory,
-            sécurité réseau, assistance technique.</p>
-        </div>
-
-        <!-- Stage WYP -->
-        <div class="timeline-item glass-card fade-in" id="exp-wyp">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">Janvier 2025 — Juin 2025</div>
-          <div class="timeline-badge">Stage</div>
-          <h3>Technicien Informatique — WYP, Metz</h3>
-          <ul class="timeline-tasks">
-            <li>Déploiement de 20 postes Windows 11 (imaging, configuration, intégration domaine AD)</li>
-            <li>Support utilisateurs N1/N2 : diagnostic hardware/software, gestion des tickets via GLPI</li>
-            <li>Rédaction de procédures d'installation et de documentation technique interne</li>
-            <li>Participation à la gestion du parc informatique de l'association</li>
-          </ul>
-        </div>
-
-        <!-- Expériences complémentaires -->
-        <div class="timeline-item glass-card fade-in" id="exp-other">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">Expériences complémentaires</div>
-          <div class="timeline-badge">Travail</div>
-          <h3>Polyvalence &amp; travail d'équipe</h3>
-          <p>Mes expériences au <strong>FC Metz</strong>, <strong>Quick</strong> et <strong>Auchan</strong> m'ont permis
-            de développer une grande polyvalence, un sens du service client et une capacité d'adaptation à des
-            environnements variés et exigeants.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ ENGAGEMENT ASSOCIATIF ══════════ -->
-  <section id="association" class="section association-section">
-    <div class="container">
-      <h2 class="section-title"><span class="title-accent">//</span> Engagement Associatif</h2>
-      <div class="assoc-card glass-card fade-in">
-        <div class="assoc-header">
-          <div class="assoc-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-            </svg>
-          </div>
-          <div class="assoc-title-block">
-            <div class="timeline-date">2023 — Aujourd'hui</div>
-            <h3>WYP — Référent du Pôle Humanitaire &amp; Membre du CA</h3>
-          </div>
-        </div>
-        <div class="assoc-body">
-          <p>Au sein de l'association WYP à Metz, j'occupe un double rôle : Référent du Pôle Humanitaire et Membre du
-            Conseil d'Administration. Je coordonne les équipes bénévoles, pilote des projets d'aide humanitaire,
-            participe aux décisions stratégiques de l'association et représente le pôle lors des réunions de CA.</p>
-          <ul class="timeline-tasks" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
-            <li><strong>Coordination d'équipes terrain</strong> : Animation et gestion des bénévoles lors des actions de
-              solidarité.</li>
-            <li><strong>Logistique à grande échelle</strong> : Organisation complète de maraudes régulières (préparation
-              et distribution de plus de 100 repas par action, gestion des stocks de vêtements et sacs de couchage).
-            </li>
-            <li><strong>Gouvernance (Membre du CA)</strong> : Participation active aux décisions stratégiques,
-              financières et associatives.</li>
-            <li><strong>Gestion de projet</strong> : Suivi de A à Z des opérations du pôle humanitaire et communication
-              interne.</li>
-          </ul>
-          <div class="project-tags">
-            <span class="tag-mini">Leadership</span>
-            <span class="tag-mini">Gestion de projet</span>
-            <span class="tag-mini">Humanitaire</span>
-            <span class="tag-mini">Logistique</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ CERTIFICATIONS & CRÉDIBILITÉ ══════════ -->
-  <section id="certifications" class="section certifications-section">
-    <div class="container">
-      <h2 class="section-title"><span class="title-accent">//</span> Certifications &amp; Crédibilité</h2>
-
-      <!-- Certification Cards -->
-      <div class="cert-grid">
-
-        <!-- Fortinet NSE 1 -->
-        <div class="cert-card glass-card fade-in" id="cert-nse1">
-          <div class="cert-badge cert-badge--inprogress">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-          </div>
-          <div class="cert-body">
-            <div class="cert-header">
-              <span class="cert-issuer">Fortinet</span>
-              <span class="cert-status cert-status--progress">En cours</span>
-            </div>
-            <h3 class="cert-name">NSE 1 — Network Security Associate</h3>
-            <p class="cert-desc">Introduction aux fondamentaux de la cybersécurité et au paysage des menaces modernes.
-            </p>
-            <p class="cert-eta">Prévu : Juin 2026</p>
-            <div class="cert-skills">
-              <span class="tag-mini">Cybersécurité</span>
-              <span class="tag-mini">Threat Intelligence</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Fortinet NSE 2 -->
-        <div class="cert-card glass-card fade-in" id="cert-nse2">
-          <div class="cert-badge cert-badge--inprogress">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-          </div>
-          <div class="cert-body">
-            <div class="cert-header">
-              <span class="cert-issuer">Fortinet</span>
-              <span class="cert-status cert-status--progress">En cours</span>
-            </div>
-            <h3 class="cert-name">NSE 2 — Network Security Associate</h3>
-            <p class="cert-desc">Panorama des solutions de sécurité réseau et maîtrise des outils FortiGate.</p>
-            <p class="cert-eta">Prévu : Juin 2026</p>
-            <div class="cert-skills">
-              <span class="tag-mini">FortiGate</span>
-              <span class="tag-mini">Firewall</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Fortinet NSE 3 -->
-        <div class="cert-card glass-card fade-in" id="cert-nse3">
-          <div class="cert-badge cert-badge--inprogress">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-          </div>
-          <div class="cert-body">
-            <div class="cert-header">
-              <span class="cert-issuer">Fortinet</span>
-              <span class="cert-status cert-status--progress">En cours</span>
-            </div>
-            <h3 class="cert-name">NSE 3 — Network Security Associate</h3>
-            <p class="cert-desc">Architecture de sécurité Fortinet et déploiement de solutions avancées.</p>
-            <p class="cert-eta">Prévu : Juin 2026</p>
-            <div class="cert-skills">
-              <span class="tag-mini">Architecture</span>
-              <span class="tag-mini">Fortinet Fabric</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cisco Networking Basics -->
-        <div class="cert-card glass-card fade-in" id="cert-cisco">
-          <div class="cert-badge cert-badge--inprogress cert-badge--blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="12" cy="12" r="10" />
-              <path
-                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-          </div>
-          <div class="cert-body">
-            <div class="cert-header">
-              <span class="cert-issuer">Cisco</span>
-              <span class="cert-status cert-status--progress">En cours</span>
-            </div>
-            <h3 class="cert-name">Networking Basics</h3>
-            <p class="cert-desc">Consolidation des fondamentaux réseaux : topologies, protocoles TCP/IP, commutation.
-            </p>
-            <p class="cert-eta">Prévu : Juin 2026</p>
-            <div class="cert-skills">
-              <span class="tag-mini">TCP/IP</span>
-              <span class="tag-mini">Switching</span>
-              <span class="tag-mini">Routing</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PSC1 -->
-        <div class="cert-card glass-card fade-in" id="cert-psc1">
-          <div class="cert-badge cert-badge--obtained">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </div>
-          <div class="cert-body">
-            <div class="cert-header">
-              <span class="cert-issuer">Sécurité Civile</span>
-              <span class="cert-status cert-status--obtained">Obtenu</span>
-            </div>
-            <h3 class="cert-name">PSC1 — Premiers Secours</h3>
-            <p class="cert-desc">Gestes de premiers secours, réactivité sous pression et gestion de situations
-              d'urgence.</p>
-            <div class="cert-skills">
-              <span class="tag-mini">Réactivité</span>
-              <span class="tag-mini">Gestion d'urgence</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Points Forts -->
-      <h2 class="section-title" style="margin-top:4.5rem;"><span class="title-accent">//</span> Pourquoi me choisir ?
-      </h2>
-      <div class="strengths-grid">
-
-        <div class="strength-card glass-card fade-in" id="strength-rythme">
-          <div class="strength-icon strength-icon--green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-          </div>
-          <div class="strength-body">
-            <div class="strength-kpi">4 j/sem</div>
-            <h3>Rythme Alternance Premium</h3>
-            <p>4 jours en entreprise dès le premier jour — un avantage opérationnel immédiat et rare en BTS SIO.</p>
-          </div>
-        </div>
-
-        <div class="strength-card glass-card fade-in" id="strength-impact">
-          <div class="strength-icon strength-icon--blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21h8M12 17v4" />
-              <path d="M7 8h2v2H7zM11 8h2v2h-2zM15 8h2v2h-2z" />
-            </svg>
-          </div>
-          <div class="strength-body">
-            <div class="strength-kpi">20 postes</div>
-            <h3>Impact Prouvé en Stage</h3>
-            <p>Déploiement autonome de 20 postes Windows 11 chez WYP + support utilisateurs N1/N2 sans supervision.</p>
-          </div>
-        </div>
-
-        <div class="strength-card glass-card fade-in" id="strength-leadership">
-          <div class="strength-icon strength-icon--purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-          </div>
-          <div class="strength-body">
-            <div class="strength-kpi">Référent</div>
-            <h3>Engagement &amp; Leadership</h3>
-            <p>Référent Humanitaire chez WYP — coordination d'équipe, gestion de projet et sens des responsabilités.</p>
-          </div>
-        </div>
-
-        <div class="strength-card glass-card fade-in" id="strength-polyvalence">
-          <div class="strength-icon strength-icon--orange">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <polygon
-                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-          </div>
-          <div class="strength-body">
-            <div class="strength-kpi">FC Metz · Amazon</div>
-            <h3>Polyvalence &amp; Pression</h3>
-            <p>Expériences au FC Metz et chez Amazon — travail sous haute pression, sens du service et adaptabilité
-              prouvés.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ VEILLE TECHNOLOGIQUE ══════════ -->
-  <section id="veille" class="section veille-section">
-    <div class="container">
-
-      <!-- Titre avec icône feuille SVG -->
-      <h2 class="section-title">
-        <span class="title-accent">//</span>
-        Veille Technologique
-        <span class="veille-leaf" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 22s4-2 6-6c1.5-3 1-7 4-10 2-2 5-3 10-4-1 5-2 8-4 10-3 3-7 2.5-10 4C5.5 18 2 22 2 22z" />
-            <path d="M12 12 2 22" />
-          </svg>
-        </span>
-      </h2>
-
-      <!-- Terminal container -->
-      <div class="veille-terminal glass-card">
-
-        <!-- Terminal header bar -->
-        <div class="veille-term-header">
-          <div class="terminal-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <span class="veille-term-title">watch --interval=1 green-it-feed.sh</span>
-          <span class="veille-live-badge"><span class="veille-live-dot"></span>LIVE</span>
-        </div>
-
-        <!-- Body -->
-        <div class="veille-term-body">
-
-          <!-- Introduction -->
-          <div class="veille-intro-block">
-            <span class="veille-comment"># ─────────────────────────────────────────────────────</span>
-            <span class="veille-comment"># Sujet d'étude : Le Numérique Responsable (Green IT)</span>
-            <span class="veille-comment"># ─────────────────────────────────────────────────────</span>
-            <span class="veille-intro-text">Comment allier <span class="veille-hl-green">optimisation des
-                infrastructures systèmes (SISR)</span> et impact sociétal à travers le <span
-                class="veille-hl-blue">réemploi</span> et l'<span class="veille-hl-blue">IT frugal</span>.</span>
-          </div>
-
-          <!-- Sources de collecte -->
-          <div class="veille-sources-block">
-            <span class="veille-prompt">yassine@veille:~$</span>
-            <span class="veille-cmd">cat sources.conf</span>
-            <div class="veille-source-tags">
-              <span class="veille-src-tag">ADEME</span>
-              <span class="veille-src-tag">GreenIT.fr</span>
-              <span class="veille-src-tag">Tech For Good</span>
-              <span class="veille-src-tag">Institut du Numérique Responsable</span>
-              <span class="veille-src-tag">WYP Actions</span>
-            </div>
-          </div>
-
-          <!-- Séparateur -->
-          <div class="veille-separator">
-            <span class="veille-prompt">yassine@veille:~$</span>
-            <span class="veille-cmd">tail -f articles.log</span>
-          </div>
-
-          <!-- Log Article 1 -->
-          <div class="veille-log-entry veille-log--green fade-in">
-            <div class="veille-log-meta">
-              <span class="veille-log-date">2025-03-14 09:12:07</span>
-              <span class="veille-log-tag veille-tag--cycle">CYCLE-DE-VIE</span>
-            </div>
-            <div class="veille-log-content">
-              <p class="veille-log-title">Stratégies de réemploi</p>
-              <p class="veille-log-desc">Comment le reconditionnement des baies serveurs et postes clients finance le
-                secteur associatif. Analyse des filières de valorisation matérielle en structures IT.</p>
-            </div>
-            <div class="veille-log-relevance">
-              <span class="veille-relevance-bar"></span>
-              <span class="veille-relevance-label">Pertinence : Très élevée</span>
-            </div>
-            <a href="https://www.greenit.fr" target="_blank" rel="noopener noreferrer" class="veille-source-link">Lire
-              la source →</a>
-          </div>
-
-          <!-- Log Article 2 -->
-          <div class="veille-log-entry veille-log--blue fade-in">
-            <div class="veille-log-meta">
-              <span class="veille-log-date">2025-02-28 14:45:33</span>
-              <span class="veille-log-tag veille-tag--infra">INFRA-GREEN</span>
-            </div>
-            <div class="veille-log-content">
-              <p class="veille-log-title">Datacenters &amp; Virtualisation</p>
-              <p class="veille-log-desc">Nouvelles techniques pour réduire le PUE (Power Usage Effectiveness) des
-                infrastructures. Étude comparative des approches de refroidissement et de consolidation serveurs.</p>
-            </div>
-            <div class="veille-log-relevance">
-              <span class="veille-relevance-bar"></span>
-              <span class="veille-relevance-label">Pertinence : Élevée</span>
-            </div>
-            <a href="https://www.ademe.fr" target="_blank" rel="noopener noreferrer" class="veille-source-link">Lire la
-              source →</a>
-          </div>
-
-          <!-- Log Article 3 -->
-          <div class="veille-log-entry veille-log--purple fade-in">
-            <div class="veille-log-meta">
-              <span class="veille-log-date">2025-01-19 11:08:52</span>
-              <span class="veille-log-tag veille-tag--reseau">RÉSEAU-FRUGAL</span>
-            </div>
-            <div class="veille-log-content">
-              <p class="veille-log-title">Déploiement Low-Tech</p>
-              <p class="veille-log-desc">Création d'architectures réseaux résilientes et basse consommation pour les
-                zones d'actions humanitaires. Protocoles adaptés aux contraintes d'énergie et de connexion limités.</p>
-            </div>
-            <div class="veille-log-relevance">
-              <span class="veille-relevance-bar"></span>
-              <span class="veille-relevance-label">Pertinence : Très élevée</span>
-            </div>
-            <a href="https://institutnr.org" target="_blank" rel="noopener noreferrer" class="veille-source-link">Lire
-              la source →</a>
-          </div>
-
-          <!-- Curseur de fin de log -->
-          <div class="veille-cursor-line">
-            <span class="veille-prompt">yassine@veille:~$</span>
-            <span class="cursor">█</span>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ CONTACT ══════════ -->
-  <section id="contact" class="section contact-section">
-    <div class="container">
-      <h2 class="section-title"><span class="title-accent">//</span> Contact</h2>
-      <p class="contact-intro">Intéressé par mon profil ? N'hésitez pas à me contacter.</p>
-      <div class="contact-grid">
-        <a href="mailto:yassinemenad04@gmail.com" class="contact-card glass-card fade-in" id="contact-email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="M22 7l-10 7L2 7" />
-          </svg>
-          <span>yassinemenad04@gmail.com</span>
-        </a>
-        <a href="tel:+33656865345" class="contact-card glass-card fade-in" id="contact-phone">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-          <span>06 56 86 53 45</span>
-        </a>
-        <a href="https://www.linkedin.com/in/yassine-menad" target="_blank" rel="noopener noreferrer"
-          class="contact-card glass-card fade-in" id="contact-linkedin">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-            <rect x="2" y="9" width="4" height="12" />
-            <circle cx="4" cy="4" r="2" />
-          </svg>
-          <span>Yassine Menad</span>
-        </a>
-        <a href="https://github.com/yassine04me" target="_blank" rel="noopener noreferrer"
-          class="contact-card glass-card fade-in" id="contact-github">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path
-              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-          </svg>
-          <span>github.com/yassine04me</span>
-        </a>
-        <a href="#hero" class="contact-card glass-card fade-in" id="contact-location">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <span>Metz, France</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ FOOTER ══════════ -->
-  <footer class="footer">
-    <p>&copy; 2025 Yassine MENAD — Fait avec <span class="footer-heart">♥</span> et beaucoup de <span
-        class="footer-code">&lt;code /&gt;</span></p>
   </footer>
 
-  <script src="script.js"></script>
-</body>
+  <script>
+    const DOCS_REPO = 'https://github.com/yassine04me/documents-it';
+    const DOCS_BASE = DOCS_REPO + '/blob/main/';
 
+    const technologies = [
+      {
+        category: 'sys',
+        name: 'Windows Server',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="#0078D4"><path d="M2 3.5L10.8 2.3V11.3H2V3.5ZM11.9 2.1L22 0.7V11.3H11.9V2.1ZM2 12.4H10.8V21.5L2 20.3V12.4ZM11.9 12.4H22V23L11.9 21.6V12.4Z"/></svg>'
+      },
+      {
+        category: 'sys',
+        name: 'Linux',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c-2.3 0-3.8 1.9-3.8 4.4 0 1.4.4 2.6.1 3.7-.4 1.3-1.8 2.8-2.3 4.6-.4 1.5-.1 3 .7 3.9-.5.4-.8.9-.8 1.5 0 1.1 1.4 1.9 3.2 1.9 1.3 0 2.4-.4 2.9-1 .5.6 1.6 1 2.9 1 1.8 0 3.2-.8 3.2-1.9 0-.6-.3-1.1-.8-1.5.8-.9 1.1-2.4.7-3.9-.5-1.8-1.9-3.3-2.3-4.6-.3-1.1.1-2.3.1-3.7C15.8 3.9 14.3 2 12 2Z"/><path fill="#ffffff" d="M12 10.6c-1.8 0-3.3 2.1-3.3 4.8 0 2.3 1.3 4 3.3 4s3.3-1.7 3.3-4c0-2.7-1.5-4.8-3.3-4.8Z"/><circle cx="10.7" cy="6.2" r="0.8" fill="#ffffff"/><circle cx="13.3" cy="6.2" r="0.8" fill="#ffffff"/><path fill="#F59E0B" d="M10.4 7.7c.9-.5 2.3-.5 3.2 0 .4.2.4.7 0 1-.8.6-2.4.6-3.2 0-.4-.3-.4-.8 0-1ZM6.4 19.8c0-.9 1.2-1.5 2.7-1.5 1.3 0 2.4.5 2.6 1.2-.5.8-1.5 1.3-2.7 1.3-1.5 0-2.6-.4-2.6-1Zm11.2 0c0 .6-1.1 1-2.6 1-1.2 0-2.2-.5-2.7-1.3.2-.7 1.3-1.2 2.6-1.2 1.5 0 2.7.6 2.7 1.5Z"/></svg>'
+      },
+      {
+        category: 'sys',
+        name: 'VMware',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="11.5" height="11.5" rx="2.2" stroke="#0091DA" stroke-width="2.3"/><rect x="10" y="10" width="11.5" height="11.5" rx="2.2" stroke="#68A51C" stroke-width="2.3"/></svg>'
+      },
+      {
+        category: 'sys',
+        name: 'Bash / PowerShell',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3" fill="#293137"/><path d="M6.5 9.5L9.5 12L6.5 14.5" stroke="#4EAA25" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="11.5" y1="15" x2="17" y2="15" stroke="#4EAA25" stroke-width="2.1" stroke-linecap="round"/></svg>'
+      },
+      {
+        category: 'net',
+        name: 'Cisco',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="#049FD9"><rect x="1.5" y="11" width="1.8" height="4.5" rx="0.9"/><rect x="4.8" y="8.5" width="1.8" height="7" rx="0.9"/><rect x="8.1" y="5.5" width="1.8" height="10" rx="0.9"/><rect x="11.1" y="8.5" width="1.8" height="7" rx="0.9"/><rect x="14.1" y="5.5" width="1.8" height="10" rx="0.9"/><rect x="17.4" y="8.5" width="1.8" height="7" rx="0.9"/><rect x="20.7" y="11" width="1.8" height="4.5" rx="0.9"/><path d="M2.5 18.2c2.8-1.4 6.1-1.4 9 0 2.9 1.4 6.2 1.4 9 0" stroke="#049FD9" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>'
+      },
+      {
+        category: 'net',
+        name: 'Fortinet',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="#EE3124"><rect x="2" y="4" width="5.5" height="4.2" rx="0.7"/><rect x="9.25" y="4" width="5.5" height="4.2" rx="0.7"/><rect x="16.5" y="4" width="5.5" height="4.2" rx="0.7"/><rect x="2" y="9.9" width="5.5" height="4.2" rx="0.7"/><rect x="16.5" y="9.9" width="5.5" height="4.2" rx="0.7"/><rect x="2" y="15.8" width="5.5" height="4.2" rx="0.7"/><rect x="9.25" y="15.8" width="5.5" height="4.2" rx="0.7"/><rect x="16.5" y="15.8" width="5.5" height="4.2" rx="0.7"/></svg>'
+      },
+      {
+        category: 'net',
+        name: 'Wireshark',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#1679A7"/><path d="M4.5 16.5h4.2c.3-4.8 3.2-8.8 7.6-9.8-1.6 3.1-1.7 6.5-.6 9.8h3.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+      },
+      {
+        category: 'net',
+        name: 'pfSense',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11V5.5L12 2z" fill="#0073EC"/><text x="12" y="15" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="9.5">pf</text></svg>'
+      },
+      {
+        category: 'tools',
+        name: 'GLPI',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0066B2"/><circle cx="8" cy="8.5" r="2.1" fill="#F59E0B"/><circle cx="16" cy="8.5" r="2.1" fill="#ffffff"/><circle cx="12" cy="15.5" r="2.4" fill="#ffffff"/><path d="M9.6 10l1.6 3.5M14.4 10l-1.6 3.5" stroke="#ffffff" stroke-width="1.6"/></svg>'
+      },
+      {
+        category: 'tools',
+        name: 'Git / GitHub',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>'
+      },
+      {
+        category: 'tools',
+        name: 'MySQL',
+        icon: '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#00758F" d="M20.8 16.9c-1.1-.7-2.5-.9-3.8-.7-.5-2.1-1.8-4.5-3.9-6.3-1.7-1.5-3.8-2.3-5.8-2.1-.6-.9-1.5-1.7-2.6-2-.3-.1-.5.2-.3.5.7.9 1.1 1.8 1.2 2.7-1.3.7-2.3 1.9-2.6 3.3-.1.4.3.7.7.5 1.1-.6 2.4-.8 3.6-.5 1.8.4 3.4 1.6 4.7 3.2.8 1 1.4 2.1 1.8 3.1.2.4.7.5 1 .2.6-.6 1.5-.9 2.4-.9 1.2 0 2.4.5 3.4 1.2.4.2.8-.2.6-.6-.1-.2-.2-.4-.4-.6Z"/><path d="M4 19.5h16" stroke="#F29111" stroke-width="2" stroke-linecap="round"/></svg>'
+      }
+    ];
+
+    const projects = [
+      {
+        category: 'securite',
+        catLabel: 'Sécurité',
+        title: 'Audit de sécurité physique',
+        problem: 'Machine Windows 10 Pro laissée sans supervision, risque d&apos;accès physique non autorisé.',
+        solution: 'Simulation d&apos;attaque via Live-CD Rescatux : contournement mot de passe session, accès fichiers sensibles, modification base SAM.',
+        result: 'Recommandations : BitLocker, verrouillage BIOS/UEFI, sécurité physique des locaux.',
+        link: DOCS_BASE + encodeURIComponent('Audit de sécurité physique.pdf')
+      },
+      {
+        category: 'reseau',
+        catLabel: 'Réseau',
+        title: 'Serveur DNS Windows Server',
+        problem: 'Besoin de résolution de noms locale et de redirecteurs conditionnels vers Internet.',
+        solution: 'Mise en place rôle DNS : zones directe/inverse, enregistrements A, CNAME, MX, PTR, redirecteurs conditionnels, tests nslookup.',
+        result: 'Service DNS opérationnel, cache géré (TTL), diagnostic réseau validé.',
+        link: DOCS_BASE + encodeURIComponent('TP DNS YASSINE.pdf')
+      },
+      {
+        category: 'systemes',
+        catLabel: 'Systèmes',
+        title: 'Sauvegarde & PRA (Veeam)',
+        problem: 'Absence de stratégie de sauvegarde et de plan de reprise d&apos;activité sur le parc.',
+        solution: 'Installation Veeam B&R 12.3, dépôt local, agent Windows sur poste client, tâche planifiée quotidienne, ISO de récupération, test restauration Bare Metal.',
+        result: 'Sauvegardes quotidiennes validées, PRA documenté, RTO/RPO définis.',
+        link: DOCS_BASE + encodeURIComponent('veeam yassine.pdf')
+      },
+      {
+        category: 'systemes',
+        catLabel: 'Systèmes',
+        title: 'Stockage NAS (TrueNAS)',
+        problem: 'Besoin de stockage partagé, redondant et géré par ACL pour environnement hybride.',
+        solution: 'Déploiement TrueNAS SCALE virtualisé : pool ZFS miroir, datasets structurés, utilisateurs/groupes, ACL Unix, partages SMB, validation client Windows.',
+        result: 'NAS opérationnel, partage SMB validé, droits granulaires appliqués.',
+        link: DOCS_BASE + encodeURIComponent('Menad_Yassine_truenas.pdf')
+      },
+      {
+        category: 'systemes',
+        catLabel: 'Systèmes',
+        title: 'Boîte à outils Bash',
+        problem: 'Tâches d&apos;administration Linux répétitives, pas d&apos;automatisation.',
+        solution: 'Script Bash interactif (menu persistant, structures while/case) regroupant commandes courantes : disque, réseau, processus, utilisateurs, logs.',
+        result: 'Gain de temps opérationnel, réduction d&apos;erreurs manuelles, base extensible.',
+        link: DOCS_BASE + encodeURIComponent('Compte_rendu_script_v2.pdf')
+      },
+      {
+        category: 'reseau',
+        catLabel: 'Réseau',
+        title: 'Maquette réseau LAN/VLAN (Cisco)',
+        problem: 'Concevoir une architecture LAN/VLAN sécurisée avec routage inter-VLAN et pare-feu.',
+        solution: 'Maquette Packet Tracer : VLANs, trunking, routage inter-VLAN, ACL, DHCP, NAT, simulation trafic.',
+        result: 'Architecture validée, isolation VLAN fonctionnelle, documentation technique.',
+        link: DOCS_REPO
+      },
+      {
+        category: 'dev',
+        catLabel: 'Développement',
+        title: 'Génération d&apos;image de Saturne (C++)',
+        problem: 'Créer une image bitmap procédurale de Saturne et ses anneaux sans bibliothèque graphique.',
+        solution: 'Manipulation pixels RGBA, calcul géométrique anneaux (ellipse inclinée), ombrage sphérique, export format BMP.',
+        result: 'Image 1920x1080 générée, code portable, compréhension bas niveau graphique.',
+        link: DOCS_REPO
+      },
+      {
+        category: 'dev',
+        catLabel: 'Développement',
+        title: 'Gestion de Graphes (C)',
+        problem: 'Résoudre l&apos;ordonnancement de tâches avec dépendances (tri topologique).',
+        solution: 'Implémentation graphe orienté, détection cycles, algorithme de Kahn pour tri topologique, détection chemin critique.',
+        result: 'Ordonnancement valide, complexité O(V+E), gestion cas limites.',
+        link: DOCS_REPO
+      },
+      {
+        category: 'dev',
+        catLabel: 'Développement',
+        title: 'Jeu du Yams (C)',
+        problem: 'Simuler le jeu de dés Yams en console avec calcul de score complet.',
+        solution: 'Moteur de jeu : lancers aléatoires, détection combinaisons (brelan, carré, full, suites, yams), grille de score, IA basique.',
+        result: 'Jeu jouable, logique de score conforme aux règles officielles, code modulaire.',
+        link: DOCS_BASE + encodeURIComponent('yams.c')
+      }
+    ];
+
+    const certs = [
+      { issuer: 'Fortinet', title: 'NSE 1 · Network Security Associate', desc: 'Introduction aux fondamentaux de la cybersécurité et au paysage des menaces modernes.', status: 'progress', eta: 'Prévu : Janvier 2027', skills: ['Cybersécurité', 'Threat Intelligence'] },
+      { issuer: 'Fortinet', title: 'NSE 2 · Network Security Associate', desc: 'Panorama des solutions de sécurité réseau et maîtrise des outils FortiGate.', status: 'progress', eta: 'Prévu : Janvier 2027', skills: ['FortiGate', 'Firewall'] },
+      { issuer: 'Fortinet', title: 'NSE 3 · Network Security Associate', desc: 'Architecture de sécurité Fortinet et déploiement de solutions avancées.', status: 'progress', eta: 'Prévu : Janvier 2027', skills: ['Architecture', 'Fortinet Fabric'] },
+      { issuer: 'Cisco', title: 'Networking Basics', desc: 'Consolidation des fondamentaux réseaux : topologies, protocoles TCP/IP, commutation.', status: 'progress', eta: 'Prévu : Janvier 2027', skills: ['TCP/IP', 'Switching', 'Routing'] },
+      { issuer: 'Sécurité Civile', title: 'PSC1 · Premiers Secours', desc: 'Gestes de premiers secours, réactivité sous pression et gestion de situations d&apos;urgence.', status: 'obtained', skills: ['Réactivité', 'Gestion d&apos;urgence'] }
+    ];
+
+    const rssFeeds = [
+      { id: 'darkreading', url: 'https://www.darkreading.com/rss.xml', title: 'Dark Reading', categoryLabel: 'Cybersécurité' },
+      { id: 'bleeping', url: 'https://www.bleepingcomputer.com/feed/', title: 'BleepingComputer', categoryLabel: 'Menaces' },
+      { id: 'securityweek', url: 'https://www.securityweek.com/feed', title: 'SecurityWeek', categoryLabel: 'Infra & Sécu' },
+      { id: 'schneier', url: 'https://www.schneier.com/feed/atom/', title: 'Schneier on Security', categoryLabel: 'Analyse' }
+    ];
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    const navToggle = document.getElementById('navToggle');
+    const navLinksEl = document.getElementById('navLinks');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinksEl.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+      navToggle.textContent = isOpen ? 'Fermer' : 'Index';
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinksEl.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = 'Index';
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 160) current = sec.id;
+      });
+      navLinks.forEach(l => {
+        l.classList.toggle('active', l.dataset.section === current);
+      });
+    }, { passive: true });
+
+    function renderTechnologies(filter = 'all') {
+      const grid = document.getElementById('techGrid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? technologies : technologies.filter(t => t.category === filter);
+      filtered.forEach(t => {
+        const catLabel = t.category === 'sys' ? 'SYS' : t.category === 'net' ? 'NET' : 'OPS';
+        const cell = document.createElement('div');
+        cell.className = 'tech-cell';
+        cell.innerHTML = `
+          <div class="tech-cell-left">
+            <span class="tech-logo">${t.icon}</span>
+            <span class="tech-name">${t.name}</span>
+          </div>
+          <span class="tech-cat">${catLabel}</span>
+        `;
+        grid.appendChild(cell);
+      });
+    }
+
+    document.querySelectorAll('.tech-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tech-filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderTechnologies(btn.dataset.filter);
+      });
+    });
+
+    function renderProjects(filter = 'all') {
+      const list = document.getElementById('projectsGrid');
+      list.innerHTML = '';
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      filtered.forEach((p, idx) => {
+        const row = document.createElement('article');
+        row.className = 'project-row';
+        const num = String(idx + 1).padStart(2, '0');
+        row.innerHTML = `
+          <div class="project-meta">
+            <span>E5 // ${num}</span>
+            <span class="project-cat-badge">${p.catLabel}</span>
+          </div>
+          <div class="project-content">
+            <h3>${p.title}</h3>
+            <div class="project-psr">
+              <div><strong>Problème :</strong> ${p.problem}</div>
+              <div><strong>Solution :</strong> ${p.solution}</div>
+              <div class="project-result-line"><strong>Résultat :</strong> ${p.result}</div>
+            </div>
+            <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link">
+              Consulter le compte-rendu ↗
+            </a>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderOfficialE5Table() {
+      const tbody = document.getElementById('e5OfficialBody');
+      if (!tbody) return;
+      const sectionsE5 = [
+        { title: 'Réalisation en cours de formation', rows: 10 },
+        { title: 'Réalisations en milieu professionnel en cours de première année', rows: 7 },
+        { title: 'Réalisations en milieu professionnel en cours de seconde année', rows: 7 }
+      ];
+      tbody.innerHTML = sectionsE5.map(sec => {
+        const headerRow = `<tr class="e5-group-row"><td colspan="8">${sec.title}</td></tr>`;
+        const blankRows = Array.from({ length: sec.rows }, () =>
+          `<tr class="e5-blank-row"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`
+        ).join('');
+        return headerRow + blankRows;
+      }).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    function renderCerts() {
+      const list = document.getElementById('certsGrid');
+      list.innerHTML = '';
+      certs.forEach(c => {
+        const row = document.createElement('article');
+        row.className = 'cert-row';
+        const statusClass = c.status === 'obtained' ? 'cert-badge--obtained' : '';
+        const statusLabel = c.status === 'obtained' ? 'Obtenu' : (c.eta || 'En cours');
+        row.innerHTML = `
+          <div class="cert-issuer">${c.issuer}</div>
+          <div class="cert-main">
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+            <div class="tags-wrap">
+              ${c.skills.map(s => `<span class="tag">${s}</span>`).join('')}
+            </div>
+          </div>
+          <span class="cert-badge ${statusClass}">${statusLabel}</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    const CORS_PROXIES = [
+      'https://corsproxy.io/?url=',
+      'https://api.rss2json.com/v1/api.json?rss_url='
+    ];
+    const CACHE_DURATION = 10 * 60 * 1000;
+
+    async function fetchFeed(feed) {
+      const cacheKey = `rss_${feed.id}`;
+      const cached = localStorage.getItem(cacheKey);
+      const now = Date.now();
+      if (cached) {
+        const { data, timestamp } = JSON.parse(cached);
+        if (now - timestamp < CACHE_DURATION) return data;
+      }
+      for (const proxy of CORS_PROXIES) {
+        try {
+          const response = await fetch(proxy + encodeURIComponent(feed.url));
+          const json = await response.json();
+          let items;
+          if (json.rss && json.rss.channel && json.rss.channel.item) {
+            items = json.rss.channel.item.map(it => ({
+              title: it.title,
+              link: it.link,
+              pubDate: it.pubDate
+            }));
+          } else if (json.status === 'ok' && json.items) {
+            items = json.items;
+          }
+          if (items && items.length) {
+            const data = items.slice(0, 7);
+            localStorage.setItem(cacheKey, JSON.stringify({ data, timestamp: now }));
+            return data;
+          }
+        } catch (e) {
+          console.warn('RSS proxy failed:', proxy, feed.id, e);
+        }
+      }
+      return [];
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function formatDate(dateStr) {
+      try {
+        const d = new Date(dateStr);
+        if (isNaN(d)) return '';
+        const days = Math.floor((Date.now() - d) / 86400000);
+        if (days === 0) return "Aujourd'hui";
+        if (days === 1) return 'Hier';
+        if (days < 7) return `Il y a ${days}j`;
+        return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+      } catch {
+        return '';
+      }
+    }
+
+    function renderFeed(feed, items) {
+      const container = document.getElementById(`feed-${feed.id}`);
+      if (!container) return;
+      if (!items.length) {
+        container.innerHTML = `<div class="rss-error">Impossible de charger le flux</div>`;
+        return;
+      }
+      container.innerHTML = items.map(item => `
+        <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="rss-item">
+          <div class="rss-item-title">${escapeHtml(item.title)}</div>
+          <div class="rss-item-meta">${escapeHtml(feed.title)} · ${formatDate(item.pubDate || item.published)}</div>
+        </a>
+      `).join('');
+    }
+
+    async function loadAllFeeds() {
+      const feedsContainer = document.getElementById('rssFeeds');
+      feedsContainer.innerHTML = rssFeeds.map(f => `
+        <article class="rss-box">
+          <div class="rss-head">
+            <span class="rss-title">${f.title}</span>
+            <span class="rss-tag">${f.categoryLabel}</span>
+          </div>
+          <div class="rss-items" id="feed-${f.id}">
+            <div class="rss-loading">Chargement…</div>
+          </div>
+        </article>
+      `).join('');
+
+      await Promise.all(rssFeeds.map(async f => {
+        const items = await fetchFeed(f);
+        renderFeed(f, items);
+      }));
+    }
+
+    document.getElementById('rssRefresh').addEventListener('click', async () => {
+      const btn = document.getElementById('rssRefresh');
+      const original = btn.innerHTML;
+      btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="animation:spin 1s linear infinite"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Rafraîchissement…`;
+      btn.disabled = true;
+      rssFeeds.forEach(f => localStorage.removeItem(`rss_${f.id}`));
+      await loadAllFeeds();
+      btn.innerHTML = original;
+      btn.disabled = false;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTechnologies();
+      renderProjects();
+      renderOfficialE5Table();
+      renderCerts();
+      loadAllFeeds();
+    });
+  </script>
+</body>
 </html>
